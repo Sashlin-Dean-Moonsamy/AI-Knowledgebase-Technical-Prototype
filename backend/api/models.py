@@ -13,8 +13,9 @@ class User(AbstractUser):
 # ---------- Document ----------
 class Document(models.Model):
     STATUS_CHOICES = (
-        ('processing', 'Processing'),
-        ('completed', 'Completed'),
+        ("processing", "Processing"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
     )
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='documents')

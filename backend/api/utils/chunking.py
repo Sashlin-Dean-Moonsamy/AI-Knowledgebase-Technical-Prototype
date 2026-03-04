@@ -9,7 +9,7 @@ def chunk_text(
     text: str,
     max_chars: int = 1200,
     overlap_sentences: int = 1,
-    min_chars: int = 200,
+    min_chars: int = 120,
 ) -> list[str]:
     """
     Sentence-aware chunking.

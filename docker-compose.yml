@@ -26,6 +26,7 @@ services:
     command: gunicorn backend.wsgi:application --bind 0.0.0.0:8000
     volumes:
       - ./backend:/app
+      - media_data:/app/media
     ports:
       - "8000:8000"
     depends_on:
@@ -37,6 +38,8 @@ services:
   ml_service:
     build: ./ml_service
     container_name: ml_service
+    volumes:
+      - media_data:/app/media
     ports:
       - "8001:8001"
     depends_on:
@@ -48,6 +51,9 @@ services:
     build: ./backend
     container_name: celery
     command: celery -A backend worker --loglevel=info
+    volumes:
+      - ./backend:/app
+      - media_data:/app/media
     depends_on:
       - backend
       - redis
@@ -59,9 +65,10 @@ services:
     build: ./frontend
     container_name: frontend
     ports:
-      - "3000:3000"
+      - "3000:80"
     depends_on:
       - backend
 
 volumes:
   postgres_data:
+  media_data:

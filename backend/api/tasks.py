@@ -22,7 +22,7 @@ def process_document_task(self, document_id):
             extra={
                 "document_id": doc.id,
                 "user_id": getattr(doc.user, "id", None),
-                "filename": getattr(doc.file_path, "name", None),
+                "doc_filename": getattr(doc.file_path, "name", None),
             },
         )
 
@@ -84,7 +84,7 @@ def process_document_task(self, document_id):
             extra={
                 "document_id": doc.id,
                 "user_id": getattr(doc.user, "id", None),
-                "filename": getattr(doc.file_path, "name", None),
+                "doc_filename": getattr(doc.file_path, "name", None),
                 "chunk_count": len(chunks),
                 "extract_ms": round(extract_ms, 2),
                 "chunk_ms": round(chunk_ms, 2),
@@ -92,6 +92,23 @@ def process_document_task(self, document_id):
                 "total_ms": round(total_ms, 2),
             },
         )
+
+    except FileNotFoundError:
+        # Document file is missing on disk; mark as failed but do not retry.
+        try:
+            doc = Document.objects.get(id=document_id)
+        except Document.DoesNotExist:
+            doc = None
+
+        if doc is not None:
+            doc.status = "failed"
+            doc.save(update_fields=["status"])
+
+        logger.warning(
+            "Document file not found on disk; marking as failed",
+            extra={"document_id": document_id},
+        )
+        return
 
     except Exception as exc:
         logger.exception(

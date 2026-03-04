@@ -1,19 +1,27 @@
 import logging
 import time
 
-from rest_framework import generics, permissions
+from rest_framework import generics, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from django.db.models import F
 from pgvector.django import CosineDistance, L2Distance, MaxInnerProduct
 
 from .models import Document, EmbeddingChunk
-from .serializers import DocumentUploadSerializer
+from .serializers import DocumentUploadSerializer, RegisterSerializer
 from .tasks import process_document_task
-from api.utils.embeddings import generate_embedding  # utility for embedding
+from .utils.embeddings import generate_embedding  # utility for embedding
 
 
 logger = logging.getLogger(__name__)
+
+
+class RegisterView(generics.CreateAPIView):
+    """
+    Public endpoint to register a new user.
+    """
+
+    serializer_class = RegisterSerializer
+    permission_classes = [permissions.AllowAny]
 
 
 # ---------- Upload Document ----------
