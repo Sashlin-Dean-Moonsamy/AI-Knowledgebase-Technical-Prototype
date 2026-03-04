@@ -8,4 +8,4 @@ app.config_from_object('django.conf:settings', namespace='CELERY')
 app.autodiscover_tasks()
 
 # Use Redis as broker
-app.conf.broker_url = 'redis://localhost:6379/0'  # replace with your env variable if needed
+app.conf.broker_url = os.environ.get('REDIS_URL')
