@@ -62,7 +62,7 @@ def process_document_task(self, document_id):
         if len(embeddings) != len(chunks):
             raise ValueError(f"Embedding count mismatch: {len(embeddings)} != {len(chunks)}")
 
-        # 4) Save results atomically + idempotently
+        # 4) Save results atomically
         with transaction.atomic():
             # If the task retries, prevent duplicates
             EmbeddingChunk.objects.filter(document=doc).delete()
