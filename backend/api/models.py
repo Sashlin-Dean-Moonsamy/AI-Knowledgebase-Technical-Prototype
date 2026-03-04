@@ -30,7 +30,7 @@ class EmbeddingChunk(models.Model):
     document = models.ForeignKey(Document, on_delete=models.CASCADE, related_name='chunks')
     chunk_index = models.IntegerField()
     chunk_text = models.TextField()
-    embedding = VectorField(dimensions=768)  # match your embedding model
+    embedding = VectorField(dimensions=384)  # match your embedding model
 
     class Meta:
         indexes = [
