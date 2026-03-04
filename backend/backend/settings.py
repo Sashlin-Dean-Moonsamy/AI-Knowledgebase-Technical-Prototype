@@ -28,7 +28,8 @@ SECRET_KEY = 'django-insecure-a=d(w#a)3w4k+3yf0gc*!w80%fc7q(si&(9%@$t4tkv7n&&%=8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# In dev / Docker, allow all hosts so the backend is reachable from the host machine.
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -85,7 +86,9 @@ DATABASES = {
         'NAME': os.environ.get('POSTGRES_DB', 'mydb'),
         'USER': os.environ.get('POSTGRES_USER', 'myuser'),
         'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'mypassword'),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        # In Docker, the Postgres service is named "db" in docker-compose.yml,
+        # so use that as the default host instead of localhost.
+        'HOST': os.environ.get('DB_HOST', 'db'),
         'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }

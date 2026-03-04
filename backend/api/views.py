@@ -5,7 +5,7 @@ from django.db.models import F
 from .models import Document, EmbeddingChunk
 from .serializers import DocumentUploadSerializer
 from .tasks import process_document_task
-from backend.api.utils.embeddings import generate_embedding  # utility for embedding
+from api.utils.embeddings import generate_embedding  # utility for embedding
 
 # ---------- Upload Document ----------
 class DocumentUploadView(generics.CreateAPIView):
