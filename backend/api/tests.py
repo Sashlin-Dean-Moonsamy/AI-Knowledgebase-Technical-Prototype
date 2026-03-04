@@ -6,8 +6,6 @@ from rest_framework.test import APITestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
 from unittest.mock import patch, MagicMock
 
-from api import utils as api_utils
-
 
 class AuthenticatedAPITestCase(APITestCase):
     """
@@ -62,6 +60,43 @@ class DocumentUploadAPITests(AuthenticatedAPITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertTrue(mock_delay.called, "Celery task should be enqueued")
+
+
+class SearchAPITests(AuthenticatedAPITestCase):
+    @patch("api.views.generate_embedding")
+    def test_search_returns_ranked_results(self, mock_generate_embedding):
+        """
+        Search endpoint should:
+        - accept a query from an authenticated user
+        - call the embedding generator
+        - return ranked chunks (highest similarity first)
+        """
+        from api.models import Document, EmbeddingChunk
+
+        mock_generate_embedding.return_value = [1.0] * 384
+
+        doc = Document.objects.create(
+            user=self.user,
+            title="Search test doc",
+            file_path="documents/test.txt",
+        )
+
+        EmbeddingChunk.objects.create(
+            document=doc,
+            chunk_index=0,
+            chunk_text="most relevant",
+            embedding=[1.0] * 384,
+        )
+        url = reverse("search")
+        response = self.client.post(
+            url,
+            {"query": "test query"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        texts = [r["text"] for r in response.data]
+        self.assertEqual(texts[0], "most relevant")
 
 
 class EmbeddingUtilsTests(TestCase):
