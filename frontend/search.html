@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Documents · Semantic Document Intelligence</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">Semantic Document Intelligence</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="upload.html">Upload</a>
+      <a href="search.html" class="active">Search</a>
+    </nav>
+    <div class="nav-right">
+      <span id="user-indicator" class="user-indicator"></span>
+      <button id="logout-btn" class="btn small secondary-outline">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="card">
+      <h1>Semantic Search</h1>
+      <p>Enter a natural language query to search across your uploaded documents using vector similarity.</p>
+
+      <form id="search-form" class="form">
+        <label class="form-field">
+          <span>Query</span>
+          <textarea id="query" name="query" rows="3" required></textarea>
+        </label>
+
+        <label class="form-field">
+          <span>Algorithm</span>
+          <select id="algorithm" name="algorithm">
+            <option value="cosine" selected>Cosine similarity</option>
+            <option value="euclidean">Euclidean distance (L2)</option>
+            <option value="dot">Dot product</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn primary full-width">Search</button>
+      </form>
+
+      <div id="search-message" class="message" aria-live="polite"></div>
+
+      <section id="results" class="results"></section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Results are based on pgvector similarity against your document chunks.</span>
+  </footer>
+
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>
+

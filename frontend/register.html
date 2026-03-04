@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register · Semantic Document Intelligence</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">Semantic Document Intelligence</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="upload.html">Upload</a>
+      <a href="search.html">Search</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="card auth-card">
+      <h1>Register</h1>
+      <form id="register-form" class="form">
+        <label class="form-field">
+          <span>Username</span>
+          <input id="reg-username" name="username" type="text" autocomplete="username" required />
+        </label>
+        <label class="form-field">
+          <span>Email (optional)</span>
+          <input id="reg-email" name="email" type="email" autocomplete="email" />
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" required />
+        </label>
+        <label class="form-field">
+          <span>Confirm Password</span>
+          <input id="reg-password2" name="password2" type="password" autocomplete="new-password" required />
+        </label>
+        <button type="submit" class="btn primary full-width">Create account</button>
+      </form>
+      <p class="form-footer-text">
+        Already have an account?
+        <a href="login.html">Login here</a>
+      </p>
+      <div id="register-message" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button id="logout-btn" class="link-button">Clear Session</button>
+  </footer>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>
+

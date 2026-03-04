@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Document · Semantic Document Intelligence</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">Semantic Document Intelligence</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="upload.html" class="active">Upload</a>
+    </nav>
+    <div class="nav-right">
+      <span id="user-indicator" class="user-indicator"></span>
+      <button id="logout-btn" class="btn small secondary-outline">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="card">
+      <h1>Upload a Document</h1>
+      <p>Upload a document and it will be processed asynchronously into vector embeddings for semantic search.</p>
+
+      <form id="upload-form" class="form" enctype="multipart/form-data">
+        <label class="form-field">
+          <span>Title</span>
+          <input id="doc-title" name="title" type="text" required />
+        </label>
+        <label class="form-field">
+          <span>File</span>
+          <input id="doc-file" name="file_path" type="file" required />
+        </label>
+        <button type="submit" class="btn primary full-width">Upload</button>
+      </form>
+
+      <div id="upload-message" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>After upload, processing and embedding happen via Celery.</span>
+  </footer>
+
+  <script type="module" src="js/upload.js"></script>
+</body>
+</html>
+

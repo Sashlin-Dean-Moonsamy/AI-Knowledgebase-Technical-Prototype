@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login · Semantic Document Intelligence</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">Semantic Document Intelligence</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="upload.html">Upload</a>
+      <a href="search.html">Search</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="card auth-card">
+      <h1>Login</h1>
+      <form id="login-form" class="form">
+        <label class="form-field">
+          <span>Username</span>
+          <input id="username" name="username" type="text" autocomplete="username" required />
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn primary full-width">Sign in</button>
+      </form>
+      <p class="form-footer-text">
+        Don't have an account?
+        <a href="register.html">Register here</a>
+      </p>
+      <div id="login-message" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button id="logout-btn" class="link-button">Clear Session</button>
+  </footer>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
+
