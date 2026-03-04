@@ -22,7 +22,14 @@ The architecture is designed for production-style deployments:
 
 ## 1. Architecture
 
-- **Frontend** (not included here; any client can call the API)
+- **Frontend Client** (HTML + CSS + Vanilla JS served via NGINX)
+  -   User Registration
+  -   User Login
+  -   JWT Token Handling
+  -   Document Upload Interface
+  -   Semantic Search Interface
+  -   Clean dark‑theme UI
+  -   API integration with backend
 - **Django REST API backend** (`backend/`)
   - Authentication (JWT)
   - Document upload and status
@@ -48,6 +55,14 @@ High-level flow:
 ---
 
 ## 2. Components & Tech Stack
+
+### Frontend
+
+-   HTML5
+-   CSS3
+-   Vanilla JavaScript
+-   NGINX
+-   Docker
 
 ### Backend (`backend/`)
 
