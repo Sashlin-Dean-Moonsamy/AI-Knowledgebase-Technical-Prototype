@@ -1,6 +1,7 @@
 from celery import shared_task
 from .models import Document, EmbeddingChunk
-from .utils import extract_text_from_file, generate_embeddings, chunk_text
+from .utils.embeddings import extract_text_from_file, generate_embeddings
+from .utils.chunking import chunk_text
 
 @shared_task(bind=True, max_retries=3)
 def process_document_task(self, document_id):
