@@ -23,7 +23,7 @@ services:
   backend:
     build: ./backend
     container_name: backend
-    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000
+    command: gunicorn backend.wsgi:application --bind 0.0.0.0:8000
     volumes:
       - ./backend:/app
     ports:
@@ -47,21 +47,13 @@ services:
   celery:
     build: ./backend
     container_name: celery
-    command: celery -A config worker --loglevel=info
+    command: celery -A backend worker --loglevel=info
     depends_on:
       - backend
       - redis
       - db
     env_file:
       - .env
-
-  frontend:
-    build: ./frontend
-    container_name: frontend
-    ports:
-      - "3000:80"
-    depends_on:
-      - backend
 
 volumes:
   postgres_data:

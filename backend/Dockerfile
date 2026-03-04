@@ -16,4 +16,5 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]
+# Run Django via the correct WSGI module for this project
+CMD ["gunicorn", "backend.wsgi:application", "--bind", "0.0.0.0:8000"]
