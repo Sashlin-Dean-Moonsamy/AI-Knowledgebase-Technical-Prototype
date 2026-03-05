@@ -20,7 +20,7 @@ class Document(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='documents')
     title = models.CharField(max_length=255)
-    file_path = models.FileField(upload_to='documents/')
+    file_path = models.FileField(upload_to='media/documents/')
     extracted_text = models.TextField(blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='processing')
     created_at = models.DateTimeField(auto_now_add=True)
