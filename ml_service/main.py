@@ -23,7 +23,7 @@ def embed(req: EmbedRequest):
         convert_to_numpy=True,
         normalize_embeddings=True
     )
-
+ 
     return {
         "embeddings": embeddings.tolist()
     }

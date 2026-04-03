@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Django
+*.sqlite3
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+*.log
+local_settings.py
+settings_local.py
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+*.pid
+
+# Jupyter / IPython
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# Pytest
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+htmlcov/
+
+# VSCode
+.vscode/
+.history/
+*.code-workspace
+
+# IDEs
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+build/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+*.out
+*.err
+
+# Backup files
+*.bak
+*~
+
+interviewPrep.md
+
+backend/media
